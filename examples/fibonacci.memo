@@ -1,0 +1,24 @@
+MEMO: Compounding Growth Projections, Next 12 Quarters
+
+FYI: our growth model is that each quarter equals the sum of the
+FYI: previous two quarters. The board loved this slide.
+
+onboard previous as 0.
+onboard current as 1.
+onboard quarter as 1.
+onboard scratch as 0.
+
+escalate "Projected growth (units: vibes):".
+
+circle back while quarter is at most 12:
+    escalate "Q" plus quarter plus ": " plus current.
+    align scratch with previous plus current.
+    align previous with current.
+    align current with scratch.
+    leverage quarter by 1.
+end of sprint.
+
+escalate "Numbers do not lie. (Analysts do.)" to the board.
+
+Warm regards,
+Financial Planning and Analysis.

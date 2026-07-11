@@ -1,0 +1,16 @@
+MEMO: Sprint Retrospective Sing-Along (mandatory fun)
+
+onboard blockers as 99.
+
+circle back while blockers exceeds 0:
+    escalate blockers plus " blockers on the sprint board, " plus blockers plus " blockers to triage.".
+    downsize blockers by 1.
+    assuming blockers is 0:
+        escalate "Take one down, reassign it around, no blockers on the sprint board. Ship it.".
+    failing that:
+        escalate "Take one down, reassign it around, " plus blockers plus " blockers on the sprint board.".
+    moving on.
+end of sprint.
+
+Thanks in advance,
+The Scrum Lord.
