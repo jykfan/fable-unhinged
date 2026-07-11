@@ -1,0 +1,23 @@
+name: Quarterly Performance Review
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  review:
+    name: 360-degree feedback
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Assess core competencies
+        run: node --test
+      - name: Verify every memo circulates without incident
+        run: |
+          for memo in examples/*.memo; do
+            echo "--- $memo"
+            node synergy.js "$memo" > /dev/null
+          done

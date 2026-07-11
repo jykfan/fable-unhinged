@@ -1,0 +1,26 @@
+MEMO: Q3 Numbers Review (do not distribute outside the team)
+
+FYI: classic FizzBuzz, localized into corporate.
+FYI: multiples of 3 are Synergy, multiples of 5 are Leverage.
+
+onboard kpi as 1.
+
+circle back while kpi is at most 100:
+    assuming kpi modulo 15 is 0:
+        escalate "SynergyLeverage".
+    failing that:
+        assuming kpi modulo 3 is 0:
+            escalate "Synergy".
+        failing that:
+            assuming kpi modulo 5 is 0:
+                escalate "Leverage".
+            failing that:
+                escalate kpi.
+            moving on.
+        moving on.
+    moving on.
+    leverage kpi by 1.
+end of sprint.
+
+Sincerely,
+The Growth Team.
