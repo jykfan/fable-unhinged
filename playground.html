@@ -1,0 +1,474 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNERGY™ Enterprise Ideation Environment</title>
+<style>
+  :root {
+    --accent: #1D5FC2;
+    --accent-down: #174C9B;
+    --accent-ink: #FFFFFF;
+    --ground: #F1F4F9;
+    --panel: #FFFFFF;
+    --ink: #1C2430;
+    --ink-soft: #5A6578;
+    --line: #D7DEE9;
+    --paper: #FFFFFF;
+    --paper-ink: #24211C;
+    --paper-rule: #B3372E;
+    --console-bg: #10182A;
+    --console-ink: #C9D6EE;
+    --console-ok: #7BD88F;
+    --bad: #B3372E;
+    --bad-soft: #FBEDEB;
+    --good: #1E7A3C;
+    --good-soft: #EAF6EE;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #141920;
+      --panel: #1D242E;
+      --ink: #E4E9F2;
+      --ink-soft: #96A1B4;
+      --line: #313B4A;
+      --paper: #F4F0E6;
+      --bad-soft: #3A2422;
+      --good: #7BD88F;
+      --good-soft: #1E2E24;
+      --accent: #4C86DD;
+      --accent-down: #3B72C6;
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #F1F4F9; --panel: #FFFFFF; --ink: #1C2430; --ink-soft: #5A6578;
+    --line: #D7DEE9; --paper: #FFFFFF; --bad-soft: #FBEDEB;
+    --good: #1E7A3C; --good-soft: #EAF6EE; --accent: #1D5FC2; --accent-down: #174C9B;
+  }
+  :root[data-theme="dark"] {
+    --ground: #141920; --panel: #1D242E; --ink: #E4E9F2; --ink-soft: #96A1B4;
+    --line: #313B4A; --paper: #F4F0E6; --bad-soft: #3A2422;
+    --good: #7BD88F; --good-soft: #1E2E24; --accent: #4C86DD; --accent-down: #3B72C6;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  /* ------------------------------------------------ enterprise top bar */
+  .topbar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    padding: 0.7rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .logo sup { font-size: 0.55em; letter-spacing: 0; }
+  .tagline {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  .nav { margin-left: auto; display: flex; gap: 1.1rem; }
+  .nav span {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-soft);
+    cursor: not-allowed;
+  }
+  .nav span:hover::after { content: " (coming in Q5)"; text-transform: none; letter-spacing: 0; }
+
+  /* ------------------------------------------------------- workspace */
+  .workspace {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 1.4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+
+  .pane-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin: 0 0 0.5rem 0.1rem;
+  }
+
+  /* -------------------------------------------------------- the memo */
+  .memo-card {
+    background: var(--paper);
+    color: var(--paper-ink);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    box-shadow: 0 2px 10px rgba(16, 24, 42, 0.10);
+  }
+  .letterhead {
+    padding: 0.9rem 1.2rem 0.7rem;
+    border-bottom: 3px double var(--paper-rule);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: "Courier New", Courier, monospace;
+  }
+  .letterhead .from { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .letterhead .stamp {
+    font-size: 0.68rem;
+    color: var(--paper-rule);
+    border: 1.5px solid var(--paper-rule);
+    padding: 0.1rem 0.4rem;
+    transform: rotate(-2deg);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 26rem;
+    padding: 1rem 1.2rem;
+    border: 0;
+    resize: vertical;
+    background: transparent;
+    color: var(--paper-ink);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .controls {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    margin-top: 0.8rem;
+    flex-wrap: wrap;
+  }
+  button.run {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 0;
+    border-radius: 3px;
+    padding: 0.55rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+  button.run:hover { background: var(--accent-down); }
+  button.run:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  select {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.82rem;
+  }
+  .hint { font-size: 0.75rem; color: var(--ink-soft); }
+
+  /* ------------------------------------------------------- dashboard */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+  }
+  @media (max-width: 500px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.6rem 0.7rem;
+  }
+  .kpi .num {
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+  .kpi .lbl {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+  }
+
+  .console {
+    background: var(--console-bg);
+    color: var(--console-ink);
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    padding: 1rem 1.1rem;
+    min-height: 18rem;
+    max-height: 26rem;
+    overflow: auto;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .console .meta { color: #6E7FA3; }
+  .console .ok { color: var(--console-ok); }
+
+  .banner {
+    margin-top: 0.9rem;
+    border-radius: 3px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.83rem;
+    display: none;
+  }
+  .banner.bad { display: block; background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+  .banner.good { display: block; background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
+
+  .footer {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0.6rem 1.4rem 2rem;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+</style>
+
+<header class="topbar">
+  <a class="logo" href="./" style="text-decoration: none;">SYNERGY<sup>™</sup></a>
+  <div class="tagline">Where memos become outcomes.</div>
+  <nav class="nav" aria-hidden="true">
+    <span>Solutions</span><span>Pricing</span><span>Careers</span>
+  </nav>
+</header>
+
+<main class="workspace">
+  <section>
+    <p class="pane-label">Internal Memorandum (source)</p>
+    <div class="memo-card">
+      <div class="letterhead">
+        <span class="from">From the desk of: You</span>
+        <span class="stamp">Circulate widely</span>
+      </div>
+      <textarea id="editor" spellcheck="false" aria-label="SYNERGY program source"></textarea>
+    </div>
+    <div class="controls">
+      <button class="run" id="run" type="button">▶ Circulate Memo</button>
+      <select id="examples" aria-label="Load an example memo"></select>
+      <span class="hint">Ctrl/Cmd + Enter also circulates</span>
+    </div>
+  </section>
+
+  <section>
+    <p class="pane-label">Leadership Visibility Dashboard</p>
+    <div class="kpis">
+      <div class="kpi"><div class="num" id="kpi-steps">—</div><div class="lbl">Action items executed</div></div>
+      <div class="kpi"><div class="num" id="kpi-lines">—</div><div class="lbl">Lines of value delivered</div></div>
+      <div class="kpi"><div class="num" id="kpi-synergy">—</div><div class="lbl">Synergy delivered</div></div>
+      <div class="kpi"><div class="num">0</div><div class="lbl">Decisions made</div></div>
+    </div>
+    <div class="console" id="console" role="log" aria-live="polite"><span class="meta">Awaiting your memo. Leadership is watching (they are not).</span></div>
+    <div class="banner" id="banner"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  SYNERGY™ is SOC 2 adjacent · All numbers are directional · No memos are retained, read, or actioned ·
+  © The Synergy Group, a wholly owned subsidiary of itself.
+</footer>
+
+<script type="text/plain" id="ex-hello-world">MEMO: Onboarding Deliverable, Week One
+
+FYI: this memo demonstrates baseline communication competency.
+
+escalate "Hello, World!" to leadership.
+
+Best regards,
+Middle Management.
+</script>
+
+<script type="text/plain" id="ex-fizzbuzz">MEMO: Q3 Numbers Review (do not distribute outside the team)
+
+FYI: classic FizzBuzz, localized into corporate.
+FYI: multiples of 3 are Synergy, multiples of 5 are Leverage.
+
+onboard kpi as 1.
+
+circle back while kpi is at most 100:
+    assuming kpi modulo 15 is 0:
+        escalate "SynergyLeverage".
+    failing that:
+        assuming kpi modulo 3 is 0:
+            escalate "Synergy".
+        failing that:
+            assuming kpi modulo 5 is 0:
+                escalate "Leverage".
+            failing that:
+                escalate kpi.
+            moving on.
+        moving on.
+    moving on.
+    leverage kpi by 1.
+end of sprint.
+
+Sincerely,
+The Growth Team.
+</script>
+
+<script type="text/plain" id="ex-fibonacci">MEMO: Compounding Growth Projections, Next 12 Quarters
+
+FYI: our growth model is that each quarter equals the sum of the
+FYI: previous two quarters. The board loved this slide.
+
+onboard previous as 0.
+onboard current as 1.
+onboard quarter as 1.
+onboard scratch as 0.
+
+escalate "Projected growth (units: vibes):".
+
+circle back while quarter is at most 12:
+    escalate "Q" plus quarter plus ": " plus current.
+    align scratch with previous plus current.
+    align previous with current.
+    align current with scratch.
+    leverage quarter by 1.
+end of sprint.
+
+escalate "Numbers do not lie. (Analysts do.)" to the board.
+
+Warm regards,
+Financial Planning and Analysis.
+</script>
+
+<script type="text/plain" id="ex-factorial">MEMO: Headcount Multiplication Strategy
+
+FYI: recursion in SYNERGY works the way real meetings do —
+FYI: a sync schedules another sync to decide what the first sync meant.
+
+schedule a sync called compound involving n:
+    assuming n is at most 1:
+        the key takeaway is 1.
+    moving on.
+    the key takeaway is n times [outcome of compound given n minus 1].
+meeting adjourned.
+
+onboard growth as outcome of compound given 10.
+
+escalate "If every hire brings one fewer friend than the last,".
+escalate "total org size after 10 rounds of hiring:".
+escalate growth.
+escalate "HR has been notified.".
+
+Respectfully,
+Strategy and Operations.
+</script>
+
+<script type="text/plain" id="ex-99-blockers">MEMO: Sprint Retrospective Sing-Along (mandatory fun)
+
+onboard blockers as 99.
+
+circle back while blockers exceeds 0:
+    escalate blockers plus " blockers on the sprint board, " plus blockers plus " blockers to triage.".
+    downsize blockers by 1.
+    assuming blockers is 0:
+        escalate "Take one down, reassign it around, no blockers on the sprint board. Ship it.".
+    failing that:
+        escalate "Take one down, reassign it around, " plus blockers plus " blockers on the sprint board.".
+    moving on.
+end of sprint.
+
+Thanks in advance,
+The Scrum Lord.
+</script>
+
+<script src="synergy.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var EXAMPLES = [
+    ['ex-fizzbuzz', 'FizzBuzz (Q3 Numbers Review)'],
+    ['ex-hello-world', 'Hello World (Onboarding Deliverable)'],
+    ['ex-fibonacci', 'Fibonacci (Growth Projections)'],
+    ['ex-factorial', 'Factorial (Headcount Strategy)'],
+    ['ex-99-blockers', '99 Blockers (Retro Sing-Along)'],
+  ];
+
+  var editor = document.getElementById('editor');
+  var picker = document.getElementById('examples');
+  var consoleEl = document.getElementById('console');
+  var banner = document.getElementById('banner');
+  var runBtn = document.getElementById('run');
+  var kpiSteps = document.getElementById('kpi-steps');
+  var kpiLines = document.getElementById('kpi-lines');
+  var kpiSynergy = document.getElementById('kpi-synergy');
+
+  EXAMPLES.forEach(function (pair) {
+    var opt = document.createElement('option');
+    opt.value = pair[0];
+    opt.textContent = pair[1];
+    picker.appendChild(opt);
+  });
+
+  function loadExample(id) {
+    editor.value = document.getElementById(id).textContent.replace(/^\n/, '');
+  }
+  picker.addEventListener('change', function () { loadExample(picker.value); });
+  loadExample(EXAMPLES[0][0]);
+
+  function setText(el, text, cls) {
+    el.textContent = '';
+    var span = document.createElement('span');
+    if (cls) span.className = cls;
+    span.textContent = text;
+    el.appendChild(span);
+  }
+
+  function circulate() {
+    banner.className = 'banner';
+    banner.textContent = '';
+    try {
+      var result = SYNERGY.run(editor.value, { maxSteps: 2000000 });
+      setText(consoleEl, result.output || '(the memo was circulated and produced no output, which leadership found very promising)', result.output ? 'ok' : 'meta');
+      kpiSteps.textContent = result.steps.toLocaleString('en-US');
+      kpiLines.textContent = result.output ? String(result.output.split('\n').length) : '0';
+      kpiSynergy.textContent = (87 + Math.floor(Math.random() * 13)) + '%';
+      banner.className = 'banner good';
+      banner.textContent = '✔ Memo "' + result.title + '" circulated successfully. Signed: ' +
+        result.signoff + '. No decisions were made.';
+    } catch (e) {
+      if (e && e.name === 'SynergyError') {
+        setText(consoleEl, '(this incident will be reflected in your performance review)', 'meta');
+        kpiSteps.textContent = '—';
+        kpiLines.textContent = '—';
+        kpiSynergy.textContent = '0%';
+        banner.className = 'banner bad';
+        banner.textContent = '📎 ' + e.message;
+      } else {
+        throw e;
+      }
+    }
+    consoleEl.scrollTop = 0;
+  }
+
+  runBtn.addEventListener('click', circulate);
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.metaKey || ev.ctrlKey) && ev.key === 'Enter') { ev.preventDefault(); circulate(); }
+  });
+})();
+</script>
