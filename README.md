@@ -45,14 +45,14 @@ node synergy.js examples/fizzbuzz.memo
 node --test                              # run the Quarterly Performance Review
 ```
 
-Or skip the clone entirely: the **SYNERGY Enterprise Ideation Environment™**
-is circulated externally at
+Or skip the clone entirely:
 
-**https://jykfan.github.io/fable-unhinged/**
+- **Keynote** (the vision): https://jykfan.github.io/fable-unhinged/
+- **Enterprise Ideation Environment™** (the playground): https://jykfan.github.io/fable-unhinged/playground.html
 
-(That's `playground.html`, deployed to GitHub Pages on every push to `main`
-by the "Circulate to GitHub Pages" workflow. You can also open it locally by
-serving the repo folder statically.)
+Both deploy to GitHub Pages on every push to `main` via the "Circulate to
+GitHub Pages" workflow, which publishes to a `gh-pages` branch. You can also
+open them locally by serving the repo folder statically.
 
 ## Language tour
 
@@ -193,6 +193,9 @@ All errors are delivered constructively.
 | [`examples/fibonacci.memo`](examples/fibonacci.memo) | compounding growth projections (units: vibes) |
 | [`examples/factorial.memo`](examples/factorial.memo) | recursion via syncs that schedule syncs |
 | [`examples/99-blockers.memo`](examples/99-blockers.memo) | 99 blockers on the sprint board |
+| [`examples/reorg-simulator.memo`](examples/reorg-simulator.memo) | Collatz conjecture: every org converges to a team of one (unproven; leadership disagrees) |
+| [`examples/vendor-dedup.memo`](examples/vendor-dedup.memo) | prime sieve as procurement policy |
+| [`examples/common-ground.memo`](examples/common-ground.memo) | Euclid's algorithm as interdepartmental mediation |
 
 ## FAQ
 

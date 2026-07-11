@@ -1,0 +1,28 @@
+MEMO: Approved Vendor List, Deduplicated
+
+FYI: a vendor is "irreducible" if it cannot be decomposed into
+FYI: smaller vendors. Procurement insists this is how factoring works.
+
+schedule a sync called vet involving candidate:
+    onboard divisor as 2.
+    circle back while divisor times divisor is at most candidate:
+        assuming candidate modulo divisor is 0:
+            the key takeaway is 0.
+        moving on.
+        leverage divisor by 1.
+    end of sprint.
+    the key takeaway is 1.
+meeting adjourned.
+
+escalate "Vendors approved as irreducible:".
+
+onboard vendor as 2.
+circle back while vendor is at most 50:
+    assuming outcome of vet given vendor is 1:
+        escalate vendor.
+    moving on.
+    leverage vendor by 1.
+end of sprint.
+
+Cordially,
+Procurement Standards Committee.

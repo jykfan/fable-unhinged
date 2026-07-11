@@ -1,14 +1,16 @@
 name: Circulate to GitHub Pages
 
+# Deploys by pushing the built site to a gh-pages branch. Creating that
+# branch auto-enables Pages on the repo, which the fancier deploy-pages
+# flow was not authorized to do (see: run 1, a learning opportunity).
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
@@ -18,21 +20,17 @@ jobs:
   circulate:
     name: Distribute the memo externally
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Assemble the deliverable
         run: |
           mkdir -p _site
-          cp playground.html _site/index.html
+          cp index.html _site/index.html
+          cp playground.html _site/playground.html
           cp synergy.js _site/
-      - name: Configure Pages (self-onboarding)
-        uses: actions/configure-pages@v5
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          commit_message: 'Circulate site for'

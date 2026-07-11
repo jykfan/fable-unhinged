@@ -1,0 +1,27 @@
+MEMO: Reorg Convergence Simulation (attorney-client privileged)
+
+FYI: standing policy — even-sized orgs are split across 2.
+FYI: odd-sized orgs hire aggressively (scale by 3, add an executive).
+FYI: leadership believes every org converges to a team of one.
+FYI: mathematicians note this is unproven. Leadership disagrees.
+
+onboard headcount as 27.
+onboard reorgs as 0.
+
+escalate "Initial headcount: " plus headcount.
+
+circle back until headcount is 1:
+    assuming headcount modulo 2 is 0:
+        dilute headcount by 2.
+    failing that:
+        synergize headcount with 3.
+        leverage headcount by 1.
+    moving on.
+    leverage reorgs by 1.
+    escalate "Reorg " plus reorgs plus ": headcount is now " plus headcount.
+end of sprint.
+
+escalate "Converged to a team of one after " plus reorgs plus " reorgs. Agility achieved.".
+
+Yours in transformation,
+The Office of the Chief Restructuring Officer.
