@@ -1,0 +1,21 @@
+MEMO: Cross-Functional Common Ground Initiative
+
+FYI: two departments must find the largest shared cadence at which
+FYI: both can meet. This is the Euclidean algorithm, which predates
+FYI: this company by 2,300 years and still outperforms it.
+
+schedule a sync called mediate involving dept_a and dept_b:
+    circle back until dept_b is 0:
+        onboard remainder as dept_a modulo dept_b.
+        align dept_a with dept_b.
+        align dept_b with remainder.
+        take remainder offline.  FYI: the remainder was a contractor.
+    end of sprint.
+    the key takeaway is dept_a.
+meeting adjourned.
+
+escalate "Sales meets every 84 days. Engineering ships every 60.".
+escalate "Largest shared cadence: every " plus [outcome of mediate given 84 and 60] plus " days.".
+
+Kind regards,
+The Alignment Office.

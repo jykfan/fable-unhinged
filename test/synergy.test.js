@@ -283,6 +283,27 @@ test('every example memo in the repo runs clean', () => {
   }
 });
 
+test('the reorg simulator converges (Collatz, starting headcount 27)', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'examples', 'reorg-simulator.memo'), 'utf8');
+  const lines = run(src).output.split('\n');
+  assert.strictEqual(lines[0], 'Initial headcount: 27');
+  assert.strictEqual(lines[lines.length - 1], 'Converged to a team of one after 111 reorgs. Agility achieved.');
+});
+
+test('vendor deduplication finds exactly the primes up to 50', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'examples', 'vendor-dedup.memo'), 'utf8');
+  const lines = run(src).output.split('\n');
+  assert.deepStrictEqual(
+    lines.slice(1).map(Number),
+    [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+  );
+});
+
+test('interdepartmental mediation computes gcd(84, 60) = 12', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'examples', 'common-ground.memo'), 'utf8');
+  assert.match(run(src).output, /every 12 days\./);
+});
+
 test('fizzbuzz reports the correct KPIs', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'examples', 'fizzbuzz.memo'), 'utf8');
   const lines = run(src).output.split('\n');
