@@ -45,8 +45,14 @@ node synergy.js examples/fizzbuzz.memo
 node --test                              # run the Quarterly Performance Review
 ```
 
-Or open `playground.html` in a browser (serve the folder statically) for the
-**SYNERGY Enterprise Ideation Environment™**.
+Or skip the clone entirely: the **SYNERGY Enterprise Ideation Environment™**
+is circulated externally at
+
+**https://jykfan.github.io/fable-unhinged/**
+
+(That's `playground.html`, deployed to GitHub Pages on every push to `main`
+by the "Circulate to GitHub Pages" workflow. You can also open it locally by
+serving the repo folder statically.)
 
 ## Language tour
 
